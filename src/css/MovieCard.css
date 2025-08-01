@@ -1,3 +1,12 @@
+/* Container for movie cards to create responsive grid */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);  /* 4 cards per row on large screens */
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+/* Movie card styles */
 .movie-card {
   position: relative;
   border-radius: 8px;
@@ -13,18 +22,23 @@
   transform: translateY(-5px);
 }
 
+/* Poster container */
 .movie-poster {
   position: relative;
   aspect-ratio: 2/3;
   width: 100%;
+  max-width: 220px;       /* Flexible width, not full screen */
+  margin: 0 auto;         /* Center inside .movie-card */
 }
 
 .movie-poster img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 4px;     /* Rounded edges inside poster area */
 }
 
+/* Overlay on hover */
 .movie-overlay {
   position: absolute;
   top: 0;
@@ -48,6 +62,7 @@
   opacity: 1;
 }
 
+/* Favorite button */
 .favorite-btn {
   position: absolute;
   top: 1rem;
@@ -73,6 +88,7 @@
   color: #ff4757;
 }
 
+/* Rating select */
 .rating-select {
   background-color: rgba(0, 0, 0, 0.7);
   color: white;
@@ -83,6 +99,7 @@
   margin-top: 0.5rem;
 }
 
+/* Movie info */
 .movie-info {
   padding: 1rem;
   flex: 1;
@@ -91,7 +108,7 @@
   gap: 0.5rem;
 }
 
-.movie-info h1 {
+.movie-info h3 {
   font-size: 1rem;
   margin: 0;
 }
@@ -105,6 +122,27 @@
   color: #ffd700;
   font-size: 0.9rem;
   margin-top: auto;
+}
+
+/* Responsive adjustments: 2 cards per row on medium screens */
+@media (max-width: 900px) {
+  .movie-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 cards per row */
+    gap: 1.25rem;
+    padding: 0.75rem;
+  }
+}
+
+/* Responsive adjustments: 1 card per row on small screens */
+@media (max-width: 600px) {
+  .movie-grid {
+    grid-template-columns: 1fr;  /* One card per row */
+    gap: 1rem;
+    padding: 0.5rem;
+  }
+  .movie-poster {
+    max-width: 100vw;
+  }
 }
 
 @media (max-width: 768px) {
