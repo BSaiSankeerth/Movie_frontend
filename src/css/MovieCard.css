@@ -1,7 +1,7 @@
 /* Container for movie cards to create responsive grid */
 .movie-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);  /* 4 cards per row on large screens */
+  grid-template-columns: repeat(6, 1fr);  /* 4 cards per row on large screens */
   gap: 1.5rem;
   padding: 1rem;
 }
