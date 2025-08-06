@@ -20,7 +20,7 @@ function MovieCard({movie})
             </div>
         <div className="movie-info">
                 <h1>{movie.title}</h1>
-                <p>{movie.releasedate}</p>
+                <img src={movie.poster_path} alt={movie.title} />
             </div>
         </div>
     )
