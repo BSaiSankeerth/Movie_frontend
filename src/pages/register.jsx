@@ -10,7 +10,7 @@ function Register() {
   const navigate = useNavigate();
 
   const registerUser = async (e) => {
-    e.preventDefault(); // Prevents page reload
+    e.preventDefault(); 
     try {
       await axios.post("http://localhost:5000/api/auth/register", {
         username,
@@ -20,7 +20,6 @@ function Register() {
       alert("Registration successful. Please login.");
       navigate("/login");
     } catch (err) {
-      // Access the specific error message from the backend
       alert("Registration failed: " + (err.response?.data?.error || "An unknown error occurred"));
     }
   };

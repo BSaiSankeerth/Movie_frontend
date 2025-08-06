@@ -1,13 +1,13 @@
 // import '../css/login.css'
 import React, { useState } from 'react';
-import '../css/login.css' // Import useState if you're using it for username/password
+import '../css/login.css' 
 
 const Login = () => {
-  const [username, setUsername] = useState(''); // Assuming you have state for these
+  const [username, setUsername] = useState(''); 
   const [password, setPassword] = useState('');
 
-  const handleLogin = async (e) => { // Add 'e' for event if this is called from a form submit
-    e.preventDefault(); // Prevent default form submission if it's a form
+  const handleLogin = async (e) => { 
+    e.preventDefault(); 
 
     try {
       const response = await fetch('http://localhost:5000/api/auth/login', {
@@ -18,13 +18,11 @@ const Login = () => {
       const data = await response.json();
 
       if (response.ok) {
-        // Store the token
         localStorage.setItem('token', data.token);
-        // Redirect to the home page or dashboard
+
         window.location.href = '/';
       } else {
-        // Handle login error
-        alert(data.error); // Consider a more user-friendly modal than alert()
+        alert(data.error); 
       }
     } catch (error) {
       console.error("Login failed:", error);
@@ -35,7 +33,7 @@ const Login = () => {
   return (
     <div className="login-container">
       <h2>Login</h2>
-      <form onSubmit={handleLogin}> {/* Attach handleLogin to form submission */}
+      <form onSubmit={handleLogin}>
         <div>
           <label htmlFor="username">Username:</label>
           <input
@@ -62,4 +60,4 @@ const Login = () => {
   );
 };
 
-export default Login; // Now 'Login' is defined and can be exported
+export default Login; 
